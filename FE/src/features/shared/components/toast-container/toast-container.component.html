@@ -1,0 +1,42 @@
+<div
+  class="fixed top-4 end-4 z-50 flex flex-col gap-2 pointer-events-none"
+  [attr.aria-label]="'toast.container' | translate"
+>
+  @for (toast of toasts(); track toast.id) {
+    <div
+      class="pointer-events-auto flex w-full max-w-xs items-start gap-3 rounded-md border p-4 shadow-lg fade-in"
+      [class]="getColorClass(toast.type)"
+      role="alert"
+      aria-live="polite"
+    >
+      <div class="shrink-0 mt-0.5" [innerHTML]="getIcon(toast.type)"></div>
+      <div class="text-sm">
+        <p class="font-semibold">{{ toast.title }}</p>
+        @if (toast.message) {
+          <p class="text-xs opacity-80 mt-0.5">{{ toast.message }}</p>
+        }
+      </div>
+      <button
+        type="button"
+        class="ml-auto opacity-50 hover:opacity-100 focus:outline-none"
+        (click)="removeToast(toast.id)"
+        aria-label="{{ 'common.close' | translate }}"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  }
+</div>

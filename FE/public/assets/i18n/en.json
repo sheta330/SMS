@@ -1,0 +1,231 @@
+﻿{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "loading": "Loading...",
+    "error": "Error",
+    "next": "Next",
+    "back": "Back",
+    "submitting": "Submitting...",
+    "goToDashboard": "Go to Dashboard",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "language": "Language",
+    "addNew": "Add New",
+    "showing": "Showing",
+    "to": "to",
+    "of": "of",
+    "records": "Records",
+    "perPage": "per Page",
+    "prev": "Prev",
+    "noRecords": "No records found",
+    "actions": "Actions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "close": "Close",
+    "remove": "Remove",
+    "selectPlaceholder": "Select...",
+    "welcome": "Welcome"
+  },
+  "app": {
+    "title": "SMS - Student Management System"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "registerNew": "Register New User",
+    "registerOrganization": "Register Organization",
+    "registerSuccess": "Registration Successful",
+    "backToLogin": "Back to Login",
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full Name",
+    "phoneNumber": "Phone Number",
+    "role": "Role",
+    "roleTeacher": "Teacher",
+    "roleStudent": "Student",
+    "roleParent": "Parent",
+    "selectTenant": "Select Tenant",
+    "switchTenant": "Switch Tenant"
+  },
+  "organizations": {
+    "createTitle": "Create Organization",
+    "steps": {
+      "organizationDetails": "Organization Details",
+      "adminDetails": "Admin Details"
+    },
+    "fields": {
+      "institutionName": "Institution Name",
+      "slug": "Slug (lowercase with hyphens, e.g. my-school)",
+      "slugHint": "e.g. my-school",
+      "adminFullName": "Admin Full Name",
+      "adminEmail": "Admin Email",
+      "adminPassword": "Admin Password"
+    },
+    "actions": {
+      "createOrganization": "Create Organization"
+    },
+    "success": {
+      "title": "Organization Created",
+      "message": "Organization has been successfully created."
+    },
+    "errors": {
+      "required": "This field is required",
+      "maxLength": "Maximum length is 200 characters",
+      "invalidSlug": "Slug must be lowercase alphanumeric with hyphens only (e.g. my-school)",
+      "invalidEmail": "Invalid email format"
+    }
+  },
+  "sidebar": {
+    "ariaLabel": "Main navigation",
+    "collapse": "Collapse sidebar",
+    "groups": {
+      "auth": "Authentication & Tenants",
+      "academicSetup": "Academic Year & Setup",
+      "admissionStudents": "Admission & Students",
+      "finance": "Financial",
+      "communications": "Communications",
+      "reports": "Reports",
+      "userProfile": "User Profile",
+      "schedulingAttendance": "Scheduling & Attendance",
+      "grading": "Grading"
+    },
+    "items": {
+      "authLogin": "Login",
+      "dashboard": "Dashboard",
+      "profile": "Profile",
+      "login": "Login",
+      "register": "Register",
+      "registerOrganization": "Register Organization",
+      "academicYears": "Academic Years",
+      "termsSemesters": "Terms & Semesters",
+      "classroomsGrades": "Classrooms & Grades",
+      "gradeStages": "Grade Stages",
+      "gradeLevels": "Grade Levels",
+      "classSections": "Class Sections",
+      "systemConfig": "Core System Configurations",
+      "systemSettings": "Basic System Settings",
+      "students": "Students",
+      "attendance": "Attendance",
+      "fees": "Fees",
+      "staff": "Staff",
+      "reports": "Reports",
+      "systemSettings": "System Settings"
+    }
+  },
+  "academicYears": {
+    "subtitle": "Manage academic years",
+    "columns": {
+      "name": "Name",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "status": "Status"
+    },
+    "fields": {
+      "name": "Year Name",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "isActive": "Is Active"
+    }
+  },
+  "terms": {
+    "subtitle": "Manage terms and semesters",
+    "columns": {
+      "academicYear": "Academic Year",
+      "name": "Name",
+      "termType": "Term Type",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "status": "Status"
+    },
+    "fields": {
+      "academicYear": "Academic Year",
+      "name": "Term Name",
+      "termType": "Term Type",
+      "termTypeFirst": "First Term",
+      "termTypeSecond": "Second Term",
+      "isCurrent": "Is Current",
+      "startDate": "Start Date",
+      "endDate": "End Date"
+    }
+  },
+  "classSections": {
+    "subtitle": "Manage class sections",
+    "columns": {
+      "name": "Name",
+      "gradeLevel": "Grade Level",
+      "academicYear": "Academic Year",
+      "capacity": "Capacity",
+      "status": "Status"
+    },
+    "fields": {
+      "gradeLevel": "Grade Level",
+      "academicYear": "Academic Year",
+      "name": "Section Name",
+      "capacity": "Capacity",
+      "isActive": "Is Active"
+    }
+  },
+  "gradeLevels": {
+    "subtitle": "Manage grade levels",
+    "columns": {
+      "levelNumber": "Level Number",
+      "name": "Name",
+      "nameEn": "Name (EN)",
+      "stage": "Stage"
+    },
+    "fields": {
+      "gradeStage": "Grade Stage",
+      "levelNumber": "Level Number",
+      "nameAr": "Name (AR)",
+      "nameEn": "Name (EN)"
+    }
+  },
+  "gradeStages": {
+    "subtitle": "Manage grade stages",
+    "columns": {
+      "nameAr": "Name (AR)",
+      "nameEn": "Name (EN)",
+      "stage": "Stage",
+      "stageCode": "Stage Code",
+      "stageType": "Stage Type"
+    },
+    "fields": {
+      "nameAr": "Name (AR)",
+      "nameEn": "Name (EN)",
+      "order": "Order",
+      "stage": "Stage",
+      "stageCode": "Stage Code",
+      "stagePreparatory": "Preparatory",
+      "stagePrimary": "Primary",
+      "stageSecondary": "Secondary"
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "accountStatus": {
+      "active": "Active"
+    },
+    "fields": {
+      "account": "Account",
+      "fullName": "Full Name",
+      "email": "Email",
+      "role": "Role",
+      "tenant": "Tenant"
+    }
+  },
+  "header": {
+    "userProfile": "User Profile",
+    "viewProfile": "View Profile",
+    "logout": "Logout"
+  },
+  "toast": {
+    "container": "Notifications"
+  },
+  "system": {
+    "title": "SMS - Student Management System"
+  }
+}

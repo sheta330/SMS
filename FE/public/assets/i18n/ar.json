@@ -1,0 +1,231 @@
+{
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "search": "بحث",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "next": "التالي",
+    "back": "عودة",
+    "submitting": "جاري الإرسال...",
+    "goToDashboard": "انتقل إلى لوحة القيادة",
+    "dashboard": "لوحة القيادة",
+    "profile": "الملف الشخصي",
+    "language": "اللغة",
+    "addNew": "إضافة جديدة",
+    "showing": "عرض",
+    "to": "إلى",
+    "of": "من",
+    "records": "سجلات",
+    "perPage": "في الصفحة",
+    "prev": "سابق",
+    "noRecords": "لا توجد سجلات",
+    "actions": "إجراءات",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "close": "إغلاق",
+    "remove": "إزالة",
+    "selectPlaceholder": "حدد...",
+    "welcome": "مرحباً بك"
+  },
+  "app": {
+    "title": "نظام إدارة الطلاب - SMS"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "التسجيل",
+    "registerNew": "تسجيل مستخدم جديد",
+    "registerOrganization": "تسجيل منظمة",
+    "registerSuccess": "تم التسجيل بنجاح",
+    "backToLogin": "عودة إلى تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "fullName": "الاسم الكامل",
+    "phoneNumber": "رقم الهاتف",
+    "role": "الدور",
+    "roleTeacher": "معلم",
+    "roleStudent": "طالب",
+    "roleParent": "ولي الأمر",
+    "selectTenant": "حدد المستأجر",
+    "switchTenant": "التبديل للمستأجر"
+  },
+  "organizations": {
+    "createTitle": "إنشاء منظمة",
+    "steps": {
+      "organizationDetails": "تفاصيل المنظمة",
+      "adminDetails": "تفاصيل المسؤول"
+    },
+    "fields": {
+      "institutionName": "اسم المؤسسة",
+      "slug": "المعرف (حروف رقمية وشرطات فقط)",
+      "slugHint": "مثال: my-school",
+      "adminFullName": "اسم المسؤول الكامل",
+      "adminEmail": "بريد المسؤول الإلكتروني",
+      "adminPassword": "كلمة مرور المسؤول"
+    },
+    "actions": {
+      "createOrganization": "إنشاء منظمة"
+    },
+    "success": {
+      "title": "منظمة مُنشأة",
+      "message": "تم إنشاء المنظمة بنجاح."
+    },
+    "errors": {
+      "required": "هذا الحقل مطلوب",
+      "maxLength": "الحد الأقصى للطول 200 حرف",
+      "invalidSlug": "المعرف يجب أن يكون حروفاً رقمية وشرطات فقط (مثال: my-school)",
+      "invalidEmail": "تنسيق البريد الإلكتروني غير صالح"
+    }
+  },
+  "sidebar": {
+    "ariaLabel": "التنقل الرئيسي",
+    "collapse": "طي الشريط الجانبي",
+    "groups": {
+      "auth": "المصادقة والمستأجرين",
+      "academicSetup": "العام الدراسي والإعداد",
+      "admissionStudents": "القبول والطلبة",
+      "finance": "المالية",
+      "communications": "التواصل",
+      "reports": "التقارير",
+      "userProfile": "ملف المستخدم",
+      "schedulingAttendance": "الجدولة والحضور",
+      "grading": "التقييم"
+    },
+    "items": {
+      "authLogin": "تسجيل الدخول",
+      "dashboard": "لوحة القيادة",
+      "profile": "الملف الشخصي",
+      "login": "تسجيل الدخول",
+      "register": "التسجيل",
+      "registerOrganization": "تسجيل منظمة",
+      "academicYears": "السنوات الأكاديمية",
+      "termsSemesters": "الفصول الدراسية",
+      "classroomsGrades": "الصفوف والدرجات",
+      "gradeStages": "المراحل الدراسية",
+      "gradeLevels": "المستويات الدراسية",
+      "classSections": "الفصول الدراسية",
+      "systemConfig": "إعدادات النظام الأساسية",
+      "systemSettings": "الإعدادات الأساسية",
+      "students": "الطلبة",
+      "attendance": "الحضور",
+      "fees": "الرسوم",
+      "staff": "الموظفون",
+      "reports": "التقارير",
+      "systemSettings": "إعدادات النظام"
+    }
+  },
+  "academicYears": {
+    "subtitle": "إدارة السنوات الأكاديمية",
+    "columns": {
+      "name": "الاسم",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "status": "الحالة"
+    },
+    "fields": {
+      "name": "اسم السنة",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "isActive": "هل نشط"
+    }
+  },
+  "terms": {
+    "subtitle": "إدارة الفصول الدراسية",
+    "columns": {
+      "academicYear": "السنة الأكاديمية",
+      "name": "الاسم",
+      "termType": "نوع الفصل",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "status": "الحالة"
+    },
+    "fields": {
+      "academicYear": "السنة الأكاديمية",
+      "name": "اسم الفصل",
+      "termType": "نوع الفصل",
+      "termTypeFirst": "الفصل الأول",
+      "termTypeSecond": "الفصل الثاني",
+      "isCurrent": "هل حالي",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية"
+    }
+  },
+  "classSections": {
+    "subtitle": "إدارة الفصول الدراسية",
+    "columns": {
+      "name": "الاسم",
+      "gradeLevel": "المستوى الدراسي",
+      "academicYear": "السنة الأكاديمية",
+      "capacity": "السعة",
+      "status": "الحالة"
+    },
+    "fields": {
+      "gradeLevel": "المستوى الدراسي",
+      "academicYear": "السنة الأكاديمية",
+      "name": "اسم القسم",
+      "capacity": "السعة",
+      "isActive": "هل نشط"
+    }
+  },
+  "gradeLevels": {
+    "subtitle": "إدارة المستويات الدراسية",
+    "columns": {
+      "levelNumber": "رقم المستوى",
+      "name": "الاسم",
+      "nameEn": "الاسم (EN)",
+      "stage": "المرحلة"
+    },
+    "fields": {
+      "gradeStage": "المرحلة الدراسية",
+      "levelNumber": "رقم المستوى",
+      "nameAr": "الاسم (AR)",
+      "nameEn": "الاسم (EN)"
+    }
+  },
+  "gradeStages": {
+    "subtitle": "إدارة المراحل الدراسية",
+    "columns": {
+      "nameAr": "الاسم (AR)",
+      "nameEn": "الاسم (EN)",
+      "stage": "المرحلة",
+      "stageCode": "رمز المرحلة",
+      "stageType": "نوع المرحلة"
+    },
+    "fields": {
+      "nameAr": "الاسم (AR)",
+      "nameEn": "الاسم (EN)",
+      "order": "الترتيب",
+      "stage": "المرحلة",
+      "stageCode": "رمز المرحلة",
+      "stagePreparatory": "إعدادي",
+      "stagePrimary": "ابتدائي",
+      "stageSecondary": "ثانوي"
+    }
+  },
+  "profile": {
+    "title": "ملفي الشخصي",
+    "accountStatus": {
+      "active": "نشط"
+    },
+    "fields": {
+      "account": "الحساب",
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "role": "الدور",
+      "tenant": "المستأجر"
+    }
+  },
+  "header": {
+    "userProfile": "الملف الشخصي",
+    "viewProfile": "عرض الملف الشخصي",
+    "logout": "تسجيل الخروج"
+  },
+  "toast": {
+    "container": "الإشعارات"
+  },
+  "system": {
+    "title": "نظام إدارة الطلاب - SMS"
+  }
+}

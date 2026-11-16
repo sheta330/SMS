@@ -1,0 +1,1 @@
+export * from './components/academic-years-list.component';

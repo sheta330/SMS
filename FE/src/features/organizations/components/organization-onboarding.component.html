@@ -1,0 +1,184 @@
+<div class="min-h-screen bg-gray-50 px-4">
+  @if (isSuccessStep) {
+    <div class="max-w-md mx-auto py-12 text-center">
+      <div class="bg-white rounded-lg shadow-md p-8">
+        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2">{{ 'organizations.success.title' | translate }}</h2>
+        <p class="text-gray-600 mb-6">{{ 'organizations.success.message' | translate }}</p>
+        <button
+          type="button"
+          class="rounded-md bg-blue-600 text-white px-4 py-2 font-medium hover:bg-blue-700"
+          (click)="router.navigate(['/dashboard'])"
+        >
+          {{ 'common.goToDashboard' | translate }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="max-w-md mx-auto py-8">
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h1 class="text-2xl font-bold text-gray-900">{{ 'organizations.createTitle' | translate }}</h1>
+          <button type="button" class="text-sm text-blue-600 hover:underline" (click)="toggleLang()">
+            {{ currentLangLabel() }}
+          </button>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="mb-4 p-3 rounded-md bg-red-50 text-red-600 text-sm">
+            {{ errorMessage() | translate }}
+          </div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+          <!-- Step indicator -->
+          <div class="flex w-full mb-6">
+            <div class="flex-1 h-1 bg-gray-200 rounded-full ms-2 me-2"></div>
+            <div
+              class="w-3 h-3 rounded-full"
+              [class]="isOrgStep ? 'bg-blue-600' : 'bg-gray-300'"
+            ></div>
+            <div class="flex-1 h-1 bg-gray-200 rounded-full ms-2 me-2"></div>
+            <div
+              class="w-3 h-3 rounded-full"
+              [class]="isAdminStep ? 'bg-blue-600' : 'bg-gray-300'"
+            ></div>
+          </div>
+
+          <!-- Step 1: Organization Details -->
+          @if (isOrgStep) {
+            <fieldset class="border border-gray-200 rounded-lg p-4">
+              <legend class="text-sm font-semibold text-gray-700 px-2">
+                {{ 'organizations.steps.organizationDetails' | translate }}
+              </legend>
+
+              <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="institutionName">
+                  {{ 'organizations.fields.institutionName' | translate }}
+                </label>
+                <input
+                  id="institutionName"
+                  type="text"
+                  formControlName="institutionName"
+                  class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                @if (institutionNameError) {
+                  <p class="mt-1 text-sm text-red-600">{{ institutionNameError | translate }}</p>
+                }
+              </div>
+
+              <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="slug">
+                  {{ 'organizations.fields.slug' | translate }}
+                </label>
+                <input
+                  id="slug"
+                  type="text"
+                  formControlName="slug"
+                  class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                @if (slugError) {
+                  <p class="mt-1 text-sm text-red-600">{{ slugError | translate }}</p>
+                }
+                <p class="mt-1 text-xs text-gray-500">
+                  {{ 'organizations.fields.slugHint' | translate }}
+                </p>
+              </div>
+
+              <div class="mt-6 flex justify-end">
+                <button
+                  type="button"
+                  class="rounded-md bg-blue-600 text-white px-4 py-2 font-medium hover:bg-blue-700 disabled:opacity-50"
+                  (click)="nextStep()"
+                  [disabled]="form.get('institutionName')?.invalid || form.get('slug')?.invalid"
+                >
+                  {{ 'common.next' | translate }}
+                </button>
+              </div>
+            </fieldset>
+          }
+
+          <!-- Step 2: Admin User Details -->
+          @if (isAdminStep) {
+            <fieldset class="border border-gray-200 rounded-lg p-4">
+              <legend class="text-sm font-semibold text-gray-700 px-2">
+                {{ 'organizations.steps.adminDetails' | translate }}
+              </legend>
+
+              <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="adminFullName">
+                  {{ 'organizations.fields.adminFullName' | translate }}
+                </label>
+                <input
+                  id="adminFullName"
+                  type="text"
+                  formControlName="adminFullName"
+                  class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                @if (adminFullNameError) {
+                  <p class="mt-1 text-sm text-red-600">{{ adminFullNameError | translate }}</p>
+                }
+              </div>
+
+              <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="adminEmail">
+                  {{ 'organizations.fields.adminEmail' | translate }}
+                </label>
+                <input
+                  id="adminEmail"
+                  type="email"
+                  formControlName="adminEmail"
+                  class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                @if (adminEmailError) {
+                  <p class="mt-1 text-sm text-red-600">{{ adminEmailError | translate }}</p>
+                }
+              </div>
+
+              <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="adminPassword">
+                  {{ 'organizations.fields.adminPassword' | translate }}
+                </label>
+                <input
+                  id="adminPassword"
+                  type="password"
+                  formControlName="adminPassword"
+                  class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                @if (adminPasswordError) {
+                  <p class="mt-1 text-sm text-red-600">{{ adminPasswordError | translate }}</p>
+                }
+              </div>
+
+              <div class="mt-6 flex justify-between">
+                <button
+                  type="button"
+                  class="rounded-md border border-gray-300 text-gray-700 px-4 py-2 font-medium hover:bg-gray-50"
+                  (click)="prevStep()"
+                >
+                  {{ 'common.back' | translate }}
+                </button>
+                <button
+                  type="submit"
+                  class="rounded-md bg-blue-600 text-white px-4 py-2 font-medium hover:bg-blue-700 disabled:opacity-50"
+                  [disabled]="onboardingMutation.isPending() || form.invalid"
+                >
+                  {{ 'organizations.actions.createOrganization' | translate }}
+                </button>
+              </div>
+            </fieldset>
+          }
+
+          @if (submitting()) {
+            <div class="mt-4 flex items-center justify-center">
+              <span class="text-sm text-gray-600">{{ 'common.submitting' | translate }}...</span>
+            </div>
+          }
+        </form>
+      </div>
+    </div>
+  }

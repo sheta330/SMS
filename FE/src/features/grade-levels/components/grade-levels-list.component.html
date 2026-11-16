@@ -1,0 +1,222 @@
+<div class="p-6">
+  <!-- Page Header -->
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">
+        {{ 'sidebar.items.gradeLevels' | translate }}
+      </h1>
+      <p class="text-gray-600 text-sm mt-1">
+        {{ 'gradeLevels.subtitle' | translate }}
+      </p>
+    </div>
+    <button
+      type="button"
+      class="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      (click)="openCreate()"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      {{ 'common.addNew' | translate }}
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="flex items-center justify-center h-64">
+      <span class="text-gray-500">{{ 'common.loading' | translate }}...</span>
+    </div>
+  } @else {
+    <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-x-auto">
+      <table class="w-full text-sm text-start">
+        <thead class="bg-gray-50 border-b border-gray-200">
+          <tr>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider">
+              {{ 'gradeLevels.columns.stage' | translate }}
+            </th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider text-center">
+              {{ 'gradeLevels.columns.levelNumber' | translate }}
+            </th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider">
+              {{ 'gradeLevels.columns.name' | translate }}
+            </th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider">
+              {{ 'gradeLevels.columns.nameEn' | translate }}
+            </th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider text-end">
+              {{ 'common.actions' | translate }}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          @if (items().length === 0) {
+            <tr>
+              <td colSpan="5" class="px-4 py-8 text-center text-gray-500">
+                {{ 'common.noRecords' | translate }}
+              </td>
+            </tr>
+          } @else {
+            @for (item of items(); track item.id) {
+              <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 text-gray-900 font-medium">
+                  {{ item.gradeStageNameAr }}
+                </td>
+                <td class="px-4 py-3 text-gray-600 text-center">
+                  {{ item.levelNumber }}
+                </td>
+                <td class="px-4 py-3 text-gray-900 font-medium">
+                  {{ item.nameAr }}
+                </td>
+                <td class="px-4 py-3 text-gray-600">
+                  {{ item.nameEn }}
+                </td>
+                <td class="px-4 py-3 text-end">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <button
+                      type="button"
+                      class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md focus:outline-none"
+                      (click)="openEdit(item)"
+                      title="{{ 'common.edit' | translate }}"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="p-1.5 text-red-600 hover:bg-red-50 rounded-md focus:outline-none"
+                      (click)="deleteItem(item)"
+                      title="{{ 'common.delete' | translate }}"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Create/Edit Modal -->
+  <app-modal-dialog
+    [open]="isModalOpen()"
+    [title]="modalTitle() | translate"
+    (close)="isModalOpen.set(false)"
+  >
+    <div modal-body class="space-y-4">
+      <form (ngSubmit)="onSubmit()" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="gradeStageId">
+            {{ 'gradeLevels.fields.gradeStage' | translate }}
+          </label>
+          <select
+            id="gradeStageId"
+            name="gradeStageId"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            [(ngModel)]="formData().gradeStageId"
+          >
+            <option value="" disabled>{{ 'common.selectPlaceholder' | translate }}</option>
+            @for (stage of stages(); track stage.id) {
+              <option [value]="stage.id">{{ stage.nameAr }} — {{ stage.nameEn }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="nameAr">
+              {{ 'gradeLevels.fields.nameAr' | translate }}
+            </label>
+            <input
+              id="nameAr"
+              type="text"
+              name="nameAr"
+              class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              [(ngModel)]="formData().nameAr"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="nameEn">
+              {{ 'gradeLevels.fields.nameEn' | translate }}
+            </label>
+            <input
+              id="nameEn"
+              type="text"
+              name="nameEn"
+              class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              [(ngModel)]="formData().nameEn"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="levelNumber">
+            {{ 'gradeLevels.fields.levelNumber' | translate }}
+          </label>
+          <input
+            id="levelNumber"
+            type="number"
+            name="levelNumber"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            [(ngModel)]="formData().levelNumber"
+          />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4">
+          <button
+            type="button"
+            class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none"
+            (click)="isModalOpen.set(false)"
+          >
+            {{ 'common.cancel' | translate }}
+          </button>
+          <button
+            type="submit"
+            class="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none"
+            [disabled]="createMutation.isPending() || updateMutation.isPending()"
+          >
+            {{ 'common.save' | translate }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </app-modal-dialog>
+</div>
